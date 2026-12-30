@@ -1,23 +1,24 @@
 #!/usr/bin/env zsh
 # Sensible, short .zshrc
 
-# GNU and BSD (macOS) ls flags aren't compatible
-ls --version &>/dev/null
-if [ $? -eq 0 ]; then
-  lsflags="--color --group-directories-first -F"
-  FOLDER_DEPTH="--max-depth=1"
-
-else
-  lsflags="-GF"
+# OS specific bindings
+if [ "$(uname)" = "Darwin" ]; then
+  # Do something under Mac OS X platform
+  COLOR_FLAG="-GF"
   FOLDER_DEPTH="-d 1"
   export CLICOLOR=1
+elif [ "$(expr substr $(uname -s) 1 5)" = "Linux" ]; then
+  # Do something under GNU/Linux platform
+  COLOR_FLAG="--color=auto"
+  FOLDER_DEPTH="--max-depth=1"
 fi
 
 # Aliases
-alias ls="ls ${lsflags}"
-alias ll="ls ${lsflags} -lh"
-alias la="ls ${lsflags} -lha"
-alias lh="ls -lhd ${LS_FLAG} .*"
+alias ls="ls ${COLOR_FLAG}"
+alias ll="ls ${COLOR_FLAG} -lh"
+alias la="ls ${COLOR_FLAG} -lha"
+alias lh="ls ${COLOR_FLAG} -lhd .*"
+alias ld="ls ${COLOR_FLAG} -d */"
 alias dirsize="du -h ${FOLDER_DEPTH} | sort -hr"   # folder sizes, largest first
 alias filetype="find . -type f -name '?*.*' | sed 's/.*\.//' | sort | uniq -c | sort -rn"   # count files by extension, most common first
 
